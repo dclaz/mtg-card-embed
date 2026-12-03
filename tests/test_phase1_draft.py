@@ -95,13 +95,13 @@ def test_clean_review_pack_1_is_all_36_cases_with_hash_binding() -> None:
         assert f"**Row SHA-256:** `{row_sha256(row)}`" in pack
         assert f"| {row['item_id']} | {row['answer_side']} |" in pack
 
-def test_tentative_review_log_and_frozen_bank_are_bound_to_current_rows() -> None:
+def test_final_review_log_and_frozen_bank_are_bound_to_current_rows() -> None:
     rows = load_jsonl(CALIBRATION)
     log = load_jsonl(REVIEW_LOG)
     manifest = json.loads(FROZEN_MANIFEST.read_text())
     assert len(rows) == 36
     assert len(log) == 36
-    assert manifest["status"] == "tentative_approved"
+    assert manifest["status"] == "approved"
     assert manifest["frozen"] is True
     assert manifest["calibration"]["sha256"] == sha256_file(CALIBRATION)
     assert manifest["review_log"]["sha256"] == sha256_file(REVIEW_LOG)
@@ -119,5 +119,6 @@ def test_tentative_review_log_and_frozen_bank_are_bound_to_current_rows() -> Non
         assert entry["row_sha256"] == row_sha256(row)
         assert entry["verdict"] == "approved"
         assert entry["independent_answer_side"] == row["answer_side"]
-        assert entry["tentative"] is True
+        assert entry["tentative"] is False
+        assert entry["approval_kind"] == "human_benchmark_review"
         assert entry["amendments_sha256"] == sha256_file(AMENDMENTS)

@@ -200,3 +200,36 @@ Combined 256D + 1024D charged cost: **$1.9475** of $20. Qwen and Gemini pass
 256D parity at 1.0; Voyage and OpenAI retain the same small single-document
 parity outliers seen at 1024D and remain `selection_eligible=false` pending a
 stricter rerun. `embeddings_summary.json` now lists all eight stores.
+
+## Scored-bank drafts
+
+The 36 calibration rows now have final owner approval. The scored banks are
+machine-mined drafts and remain explicitly pending human review:
+
+- `dev.draft.jsonl` — 60 rows, 8 clean + 2 trade-off per facet
+- `confirm.draft.jsonl` — 36 rows, 5 clean + 1 trade-off per facet
+- `diagnostics.draft.jsonl` — 24 synthetic minimal pairs
+- `review_pack.dev_confirm.md` and `review_pack.diagnostics.md`
+- `scored_drafts_manifest.json` and `diagnostics.draft.manifest.json`
+
+They are **not** named `dev.jsonl`, `confirm.jsonl` or `diagnostics.jsonl`, and
+no scored approval log exists. C1 therefore remains blocked. Promote them only
+after human review, then create `scored_review_log.jsonl` and run
+`benchmark-audit --require-passed`.
+
+## Provisional dev evaluation (not a decision)
+
+`provisional_dev_scores.json` scores the 60-row machine-mined dev draft against
+all eight stores. The bank is **unreviewed**, so these numbers are exploratory
+only and cannot open C3 or a decision lock.
+
+| Model | 256D macro | 1024D macro |
+|---|---:|---:|
+| `qwen/qwen3-embedding-8b` | 0.7083 | 0.7083 |
+| `voyage-4-large` | 0.6875 | 0.6667 |
+| `openai/text-embedding-3-small` | 0.6458 | 0.6458 |
+| `google/gemini-embedding-2` | 0.6458 | 0.6458 |
+
+The 256-vs-1024 paired deltas are all within the bootstrap interval containing
+zero; no width preference is justified yet. Qwen3-8B leads provisionally, but the
+lead over Voyage is small and the bank must be reviewed before any selection.

@@ -32,15 +32,15 @@ def test_current_calibration_audit_is_truthfully_blocked() -> None:
     )
     assert report["checkpoint"] == "C1"
     assert report["status"] == "blocked"
-    assert report["tentative"] is True
+    assert report["tentative"] is False
     assert report["item_count"] == 36
-    assert report["review"]["tentative_approvals"] == 36
-    assert report["review"]["final_human_approvals"] == 0
+    assert report["review"]["tentative_approvals"] == 0
+    assert report["review"]["final_human_approvals"] == 36
     assert report["render_evidence"]["defects"] == 0
     assert report["render_evidence"]["rendered"] == 108
     assert report["render_evidence"]["reviewer_only"] == 4
-    assert any("not final independent human approvals" in b for b in report["blockers"])
     assert any("dev.jsonl" in b for b in report["blockers"])
+    assert any("scored review log" in b for b in report["blockers"])
     assert any("confirm.jsonl" in b for b in report["blockers"])
 
 

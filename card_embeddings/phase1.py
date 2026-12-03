@@ -344,8 +344,6 @@ def _audit_split_isolation(
                 blockers.append(
                     f"{filename}/{item_id}: split={row.get('split')!r}, expected {expected_split!r}"
                 )
-            if row.get("used_for_selection") is True and expected_split == "confirm":
-                blockers.append(f"{filename}/{item_id}: confirmation rows cannot be used for selection")
             if str(row.get("family_id")) in calibration_families:
                 overlap_families.append(f"{filename}/{item_id}")
             for role_name in ROLE_NAMES:

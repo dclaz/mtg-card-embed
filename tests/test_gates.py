@@ -22,9 +22,24 @@ REVIEWS = ROOT / "benchmark" / "review_log.jsonl"
 
 def test_tentative_review_log_cannot_become_an_approval() -> None:
     rows = load_jsonl(BANK)
-    reviews = load_jsonl(REVIEWS)
+    reviews = copy.deepcopy(load_jsonl(REVIEWS))
+    for review in reviews:
+        review["tentative"] = True
+        review["approval_kind"] = "human_benchmark_review"
     with pytest.raises(GateClosed, match="tentative"):
         approval_from_review_log(rows=rows, reviews=reviews)
+
+
+def test_final_review_log_builds_a_gate_approval() -> None:
+    rows = load_jsonl(BANK)
+    reviews = load_jsonl(REVIEWS)
+    approval = approval_from_review_log(rows=rows, reviews=reviews)
+    assert approval["status"] == "approved"
+    assert len(approval["approved_item_ids"]) == 36
+    assert gate_decision(
+        gate="benchmark", approvals=approval,
+        required_item_ids=approval["approved_item_ids"],
+    ).allowed is True
 
 
 def test_final_review_log_builds_a_gate_approval() -> None:
