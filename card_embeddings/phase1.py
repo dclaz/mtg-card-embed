@@ -36,7 +36,7 @@ EXPECTED_SPLIT_COUNTS = {"dev": 60, "confirm": 36, "diagnostics": 24}
 EXPECTED_FACET_QUOTAS = {
     "dev": {"clean": 8, "trade_off": 2},
     "confirm": {"clean": 5, "trade_off": 1},
-    "diagnostics": {"clean": 4},
+    "diagnostics": {"diagnostic": 4},
 }
 FINAL_APPROVAL_KIND = "human_benchmark_review"
 RENDER_RECIPE = "oracle_only_v1"

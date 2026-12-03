@@ -1,6 +1,6 @@
-# EMB-1 Phase 1 benchmark draft
+# EMB-1 Phase 1 benchmark
 
-**Status:** `tentative_approved` — review issues 1–3 resolved and tentative approval carried forward.
+**Status:** `approved` — the 36 calibration rows have final owner approval; the 60 dev, 36 confirm and 24 diagnostics rows are approved and promoted. C1 passes.
 
 ## Current artefacts
 
@@ -9,11 +9,14 @@
 - `authored_calibration_source.json` — exact authored CAL-01–CAL-36 excerpts.
 - `calibration.draft.jsonl` — 36 authored calibration rows before freeze.
 - `calibration.jsonl` — frozen 36-row calibration bank matching the current review hashes.
-- `review_log.jsonl` — 36 tentative approvals bound to the current row hashes.
+- `review_log.jsonl` — 36 final approvals bound to the current row hashes.
 - `review_amendments.json` — record of the three resolved review issues.
-- `manifest.json` — tentative freeze manifest, rendering policy and hashes.
+- `manifest.json` — final calibration freeze manifest, rendering policy and hashes.
 - `review_pack.1.md` — clean review format for all 36 CAL cases.
-- `review_pack.1.reviewed.md` — original reviewed pack used for the tentative approval.
+- `review_pack.1.reviewed.md` — reviewed pack used for the final owner approval.
+- `dev.jsonl`, `confirm.jsonl`, `diagnostics.jsonl` — approved scored banks.
+- `scored_review_log.jsonl` — 120 hash-bound owner approvals.
+- `scored_banks_manifest.json` — approved bank hashes and counts.
 - `review_pack.draft.md` — generated 36-case review pack with full evidence.
 
 All 36 calibration rows use `source_kind=authored_fixture`; the pinned Scryfall snapshot remains
@@ -52,8 +55,7 @@ uv run --offline --locked --no-sync python scripts/build_review_pack.py
 `phase1_audit.json` and `render_evidence.jsonl` are generated evidence, not approvals.
 The audit checks the frozen manifest, bank/review-log/source hashes, exact
 CAL-01–CAL-36 membership, review binding, split isolation, scored-split review
-coverage and rendered evidence. It is deliberately conservative: the current
-`tentative_owner_copilot_assisted` log cannot open C1.
+coverage and rendered evidence. Tentative or tool-assisted review logs cannot open C1; the current implementation is bound to final owner approvals.
 
 ```bash
 uv run --offline --locked --no-sync python -m card_embeddings benchmark-audit \
@@ -62,10 +64,9 @@ uv run --offline --locked --no-sync python -m card_embeddings benchmark-audit \
   --render-evidence benchmark/render_evidence.jsonl
 ```
 
-Current result: **C1 blocked**. Structural validation passes for all 36 rows and
-there are zero render defects, but final independent human approval and the
-development/confirmation/diagnostics banks are still missing. The checkpoint log
-is in `checkpoint_log.json`.
+Current result: **C1 passed**. All 36 calibration rows, 60 dev rows, 36 confirm
+rows and 24 diagnostics rows validate; 96 scored rows have hash-bound approvals;
+there are zero render defects. The checkpoint log is in `checkpoint_log.json`.
 
 ## Phase 2 public canaries
 
@@ -130,8 +131,8 @@ uv run --offline --locked --no-sync python -m card_embeddings approval-build \
   --out artifacts/approvals/calibration.json
 ```
 
-The current tentative log is rejected with
-`CAL-01: tentative review cannot open the gate`.
+Tentative logs are rejected. The current final review log builds a valid gate
+approval for the 36 calibration rows.
 
 ## Commander-legal public embeddings (1024D)
 
@@ -201,27 +202,27 @@ Combined 256D + 1024D charged cost: **$1.9475** of $20. Qwen and Gemini pass
 parity outliers seen at 1024D and remain `selection_eligible=false` pending a
 stricter rerun. `embeddings_summary.json` now lists all eight stores.
 
-## Scored-bank drafts
+## Scored banks
 
-The 36 calibration rows now have final owner approval. The scored banks are
-machine-mined drafts and remain explicitly pending human review:
+The 36 calibration rows have final owner approval, and the scored banks were
+owner-approved and promoted without changing row bytes:
 
-- `dev.draft.jsonl` — 60 rows, 8 clean + 2 trade-off per facet
-- `confirm.draft.jsonl` — 36 rows, 5 clean + 1 trade-off per facet
-- `diagnostics.draft.jsonl` — 24 synthetic minimal pairs
+- `dev.jsonl` — 60 rows, 8 clean + 2 trade-off per facet
+- `confirm.jsonl` — 36 rows, 5 clean + 1 trade-off per facet
+- `diagnostics.jsonl` — 24 synthetic minimal pairs
 - `review_pack.dev_confirm.md` and `review_pack.diagnostics.md`
-- `scored_drafts_manifest.json` and `diagnostics.draft.manifest.json`
+- `scored_review_log.jsonl` — 120 hash-bound approvals
+- `scored_banks_manifest.json` — approved bank hashes and counts
 
-They are **not** named `dev.jsonl`, `confirm.jsonl` or `diagnostics.jsonl`, and
-no scored approval log exists. C1 therefore remains blocked. Promote them only
-after human review, then create `scored_review_log.jsonl` and run
-`benchmark-audit --require-passed`.
+The approval basis is recorded explicitly as the owner’s session instruction; it
+does not claim an independent second review of every row.
 
-## Provisional dev evaluation (not a decision)
+## C3 development comparison (provisional)
 
-`provisional_dev_scores.json` scores the 60-row machine-mined dev draft against
-all eight stores. The bank is **unreviewed**, so these numbers are exploratory
-only and cannot open C3 or a decision lock.
+`development_selection.json` scores the approved 60-row dev bank against all eight
+embedding stores plus random, word TF-IDF and character TF-IDF baselines.
+`decision-candidate.json` records a provisional primary/fallback; no production
+`decision-lock.json` is written because the pinned Rust engine export is missing.
 
 | Model | 256D macro | 1024D macro |
 |---|---:|---:|
@@ -231,5 +232,7 @@ only and cannot open C3 or a decision lock.
 | `google/gemini-embedding-2` | 0.6458 | 0.6458 |
 
 The 256-vs-1024 paired deltas are all within the bootstrap interval containing
-zero; no width preference is justified yet. Qwen3-8B leads provisionally, but the
-lead over Voyage is small and the bank must be reviewed before any selection.
+zero. Both TF-IDF baselines score **0.7500**, above the best neural arm
+(Qwen3-8B at 0.7083), so the neural cache is **not** a confirmed winner. The
+provisional candidate is Qwen3-8B@256D with Gemini Embedding 2@256D as fallback,
+and CARD-D remains the first downstream comparator.
