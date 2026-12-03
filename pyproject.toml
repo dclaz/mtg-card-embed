@@ -1,0 +1,19 @@
+[project]
+name = "mtg-card-embed"
+version = "0.1.0"
+description = "EMB-1 offline card embedding pipeline (Phase 0)"
+requires-python = ">=3.11"
+dependencies = [
+  "jsonschema>=4.20",
+  "numpy>=2.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["."]

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "description": "CPU-only golden input from PLAN.md SEM-01. Authored test data, not a Rust export claim.",
+  "face": {
+    "card_def_id": 900001,
+    "face_idx": 0,
+    "mana_cost": "{1}{B}",
+    "type_line": "Creature - Vampire",
+    "power": "0",
+    "toughness": "1",
+    "colour_identity": "B",
+    "commander_eligible": false,
+    "canonical_rules": "Whenever Fixture Vampire or another creature dies, target player loses 1 life and you gain 1 life.",
+    "self_reference_utf8_spans": [
+      [
+        9,
+        24
+      ]
+    ]
+  },
+  "canonical_rules_sha256": "41449b71aa3ada9cd9e4bc7d9f4c690028d44702a9eb06dcebf51425f6385ce6",
+  "summary": {
+    "ability_key": "a0",
+    "source_utf8_span": [
+      0,
+      98
+    ],
+    "coverage": "verified",
+    "facts": {
+      "kind": "triggered",
+      "trigger": {
+        "event": "dies",
+        "subject": "self_or_another_creature"
+      },
+      "targets": [
+        {
+          "domain": "player",
+          "count": 1,
+          "chooser": "ability_controller"
+        }
+      ],
+      "effects": [
+        {
+          "operation": "lose_life",
+          "recipient": "target_0",
+          "amount": 1
+        },
+        {
+          "operation": "gain_life",
+          "recipient": "ability_controller",
+          "amount": 1
+        }
+      ]
+    }
+  },
+  "expected": {
+    "structured_v1": "GAME: Magic: The Gathering\n\nMANA COST: {1}{B}\nTYPE: Creature - Vampire\nPOWER/TOUGHNESS: 0/1\nCOMMANDER: colour identity B; cannot be your commander\n\nRULES TEXT:\nWhenever CARDNAME or another creature dies, target player loses 1 life and you gain 1 life.\n",
+    "structured_engine_semantics_v1": "GAME: Magic: The Gathering\n\nMANA COST: {1}{B}\nTYPE: Creature - Vampire\nPOWER/TOUGHNESS: 0/1\nCOMMANDER: colour identity B; cannot be your commander\n\nRULES TEXT:\nWhenever CARDNAME or another creature dies, target player loses 1 life and you gain 1 life.\n\nENGINE SEMANTICS:\nAbility: triggered.\nTrigger: this creature or another creature dies.\nTarget: one player, chosen by the ability's controller.\nEffects: the target loses 1 life; then the ability's controller gains 1 life.\n",
+    "without_verified_summary": "GAME: Magic: The Gathering\n\nMANA COST: {1}{B}\nTYPE: Creature - Vampire\nPOWER/TOUGHNESS: 0/1\nCOMMANDER: colour identity B; cannot be your commander\n\nRULES TEXT:\nWhenever CARDNAME or another creature dies, target player loses 1 life and you gain 1 life.\n"
+  }
+}

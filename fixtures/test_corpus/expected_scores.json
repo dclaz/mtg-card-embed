@@ -1,0 +1,27 @@
+{
+  "encoder_config_hash": "b9a6f001d71f3fb1d840569d1852838feb2f45014d1231a12b67ec8f0d1cdb30",
+  "items": {
+    "FIX-Q01": {
+      "gap": 7.766485214233398e-05,
+      "score": 1.0,
+      "tie": false
+    },
+    "FIX-Q02": {
+      "gap": 0.00831383466720581,
+      "score": 1.0,
+      "tie": false
+    },
+    "FIX-Q03": {
+      "gap": -0.029052257537841797,
+      "score": 0.0,
+      "tie": false
+    },
+    "FIX-Q04": {
+      "gap": 0.028633475303649902,
+      "score": 1.0,
+      "tie": false
+    }
+  },
+  "note": "Hand-checked Phase 0 test-only score oracle. Values were derived independently from the SHA-256 character-3-gram encoder definition and frozen before the clean/resume comparison.",
+  "schema_version": "1.0"
+}

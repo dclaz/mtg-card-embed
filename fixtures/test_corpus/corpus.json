@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "source_id": "fixture_corpus_v1",
+  "namespace": "fixture",
+  "provenance": "test_only",
+  "description": "Authored Phase 0 fixture corpus. Synthetic face keys; not Oracle text and not benchmark data.",
+  "faces": [
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q01-ANCHOR",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Entering Scholar",
+      "face": {
+        "card_def_id": 910001,
+        "face_idx": 0,
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature - Wizard",
+        "colour_identity": "U",
+        "commander_eligible": false,
+        "canonical_rules": "Whenever this creature enters, draw a card.",
+        "power": "1",
+        "toughness": "1"
+      }
+    },
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q01-A",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Dying Scholar",
+      "face": {
+        "card_def_id": 910002,
+        "face_idx": 0,
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature - Wizard",
+        "colour_identity": "U",
+        "commander_eligible": false,
+        "canonical_rules": "Whenever this creature dies, draw a card.",
+        "power": "1",
+        "toughness": "1"
+      }
+    },
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q01-B",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Entering Healer",
+      "face": {
+        "card_def_id": 910003,
+        "face_idx": 0,
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature - Wizard",
+        "colour_identity": "U",
+        "commander_eligible": false,
+        "canonical_rules": "Whenever this creature enters, draw two cards.",
+        "power": "1",
+        "toughness": "1"
+      }
+    },
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q02-ANCHOR",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Destroyer",
+      "face": {
+        "card_def_id": 910004,
+        "face_idx": 0,
+        "mana_cost": "{1}{B}",
+        "type_line": "Sorcery",
+        "colour_identity": "B",
+        "commander_eligible": false,
+        "canonical_rules": "Destroy target creature."
+      }
+    },
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q02-A",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Artifact Breaker",
+      "face": {
+        "card_def_id": 910005,
+        "face_idx": 0,
+        "mana_cost": "{1}{B}",
+        "type_line": "Sorcery",
+        "colour_identity": "B",
+        "commander_eligible": false,
+        "canonical_rules": "Destroy target creature or artifact."
+      }
+    },
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q02-B",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Exiler",
+      "face": {
+        "card_def_id": 910006,
+        "face_idx": 0,
+        "mana_cost": "{1}{B}",
+        "type_line": "Sorcery",
+        "colour_identity": "B",
+        "commander_eligible": false,
+        "canonical_rules": "Exile target creature."
+      }
+    },
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q03-ANCHOR",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Collective Drain",
+      "face": {
+        "card_def_id": 910007,
+        "face_idx": 0,
+        "mana_cost": "{2}{B}",
+        "type_line": "Sorcery",
+        "colour_identity": "B",
+        "commander_eligible": false,
+        "canonical_rules": "Each opponent loses 2 life."
+      }
+    },
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q03-A",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Focused Drain",
+      "face": {
+        "card_def_id": 910008,
+        "face_idx": 0,
+        "mana_cost": "{2}{B}",
+        "type_line": "Sorcery",
+        "colour_identity": "B",
+        "commander_eligible": false,
+        "canonical_rules": "Target opponent loses 2 life."
+      }
+    },
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q03-B",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Collective Discard",
+      "face": {
+        "card_def_id": 910009,
+        "face_idx": 0,
+        "mana_cost": "{2}{B}",
+        "type_line": "Sorcery",
+        "colour_identity": "B",
+        "commander_eligible": false,
+        "canonical_rules": "Each opponent loses 2 life and discards a card."
+      }
+    },
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q04-ANCHOR",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Current-Turn Growth",
+      "face": {
+        "card_def_id": 910010,
+        "face_idx": 0,
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "colour_identity": "G",
+        "commander_eligible": false,
+        "canonical_rules": "Target creature gets +2/+2 until end of turn."
+      }
+    },
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q04-A",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Team Growth",
+      "face": {
+        "card_def_id": 910011,
+        "face_idx": 0,
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "colour_identity": "G",
+        "commander_eligible": false,
+        "canonical_rules": "Target creature gets +2/+2 until end of turn."
+      }
+    },
+    {
+      "key": {
+        "kind": "authored_fixture",
+        "id": "FIX-Q04-B",
+        "face_idx": 0,
+        "source_id": "fixture_corpus_v1"
+      },
+      "display_name": "Fixture Next-Turn Growth",
+      "face": {
+        "card_def_id": 910012,
+        "face_idx": 0,
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "colour_identity": "G",
+        "commander_eligible": false,
+        "canonical_rules": "Target creature gets +2/+2 until end of your next turn."
+      }
+    }
+  ]
+}

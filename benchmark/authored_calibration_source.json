@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.0",
+  "source_id": "authored_calibration_v1",
+  "namespace": "benchmark",
+  "provenance": "authored_fixture",
+  "description": "Authored CAL-01 through CAL-36 source excerpts from benchmark/calibration_cases_v2.md and the PLAN.md reviewer checklist. Synthetic fixture data, not Oracle text.",
+  "entities": {
+    "CAL-13/anchor": {
+      "rules_text": "Target opponent sacrifices a creature of their choice."
+    },
+    "CAL-13/candidate_a": {
+      "rules_text": "Each opponent sacrifices an enchantment of their choice."
+    },
+    "CAL-13/candidate_b": {
+      "rules_text": "For each opponent, choose an enchantment that player controls. That player sacrifices it."
+    },
+    "CAL-14/anchor": {
+      "rules_text": "Choose a creature. It gets −2/−2 until end of turn."
+    },
+    "CAL-14/candidate_a": {
+      "rules_text": "Target creature can't block this turn."
+    },
+    "CAL-14/candidate_b": {
+      "rules_text": "Choose a creature. It can't block this turn."
+    },
+    "CAL-15/anchor": {
+      "rules_text": "Whenever this creature attacks, you may draw a card."
+    },
+    "CAL-15/candidate_a": {
+      "rules_text": "When this creature enters, you may draw two cards."
+    },
+    "CAL-15/candidate_b": {
+      "rules_text": "When this creature enters, draw two cards."
+    },
+    "CAL-16/anchor": {
+      "rules_text": "At the beginning of your upkeep, if you control three or more creatures, draw a card."
+    },
+    "CAL-16/candidate_a": {
+      "rules_text": "At the beginning of your end step, you gain 2 life if you control an artifact."
+    },
+    "CAL-16/candidate_b": {
+      "rules_text": "At the beginning of your end step, if you control an artifact, you gain 2 life."
+    },
+    "CAL-17/anchor": {
+      "rules_text": "If you would draw a card, create a Treasure token instead."
+    },
+    "CAL-17/candidate_a": {
+      "rules_text": "If a creature you control would die, exile it instead."
+    },
+    "CAL-17/candidate_b": {
+      "rules_text": "Whenever a creature you control dies, exile it."
+    },
+    "CAL-18/anchor": {
+      "rules_text": "{2}{B}: Return this card from your graveyard to your hand."
+    },
+    "CAL-18/candidate_a": {
+      "rules_text": "{1}, Sacrifice this creature: Create a 1/1 black Rat creature token."
+    },
+    "CAL-18/candidate_b": {
+      "rules_text": "{1}, Exile this card from your graveyard: Create a 1/1 black Rat creature token."
+    },
+    "CAL-19/anchor": {
+      "rules_text": "Sacrifice a creature: Draw a card."
+    },
+    "CAL-19/candidate_a": {
+      "rules_text": "{1}, Sacrifice an artifact: You gain 2 life."
+    },
+    "CAL-19/candidate_b": {
+      "rules_text": "{1}: Sacrifice an artifact. If you do, you gain 2 life."
+    },
+    "CAL-20/anchor": {
+      "rules_text": "Mana cost: {X}{R}. This spell deals X damage to any target."
+    },
+    "CAL-20/candidate_a": {
+      "rules_text": "Mana cost: {2}{G}. You gain X life, where X is the number of Forests you control."
+    },
+    "CAL-20/candidate_b": {
+      "rules_text": "Mana cost: {X}{G}. You gain X life."
+    },
+    "CAL-21/anchor": {
+      "rules_text": "Create a Clue token."
+    },
+    "CAL-21/anchor_token": {
+      "rules_text": "{2}, Sacrifice this token: Draw a card."
+    },
+    "CAL-21/candidate_a": {
+      "rules_text": "When this creature enters, create a colorless artifact token named Lore with \"{1}, Sacrifice this token: Draw a card.\""
+    },
+    "CAL-21/candidate_b": {
+      "rules_text": "When this creature enters, create a colorless artifact token named Lore with \"{1}, Sacrifice this token: Add one mana of any color.\""
+    },
+    "CAL-22/anchor": {
+      "rules_text": "{T}: Add {G}."
+    },
+    "CAL-22/anchor_linked": {
+      "rules_text": "Whenever you attack, create a Food token."
+    },
+    "CAL-22/candidate_a": {
+      "rules_text": "{T}: Add {U}."
+    },
+    "CAL-22/candidate_a_linked": {
+      "rules_text": "Whenever you cast a noncreature spell, draw a card."
+    },
+    "CAL-22/candidate_b": {
+      "rules_text": "{T}: Add {U}."
+    },
+    "CAL-22/candidate_b_linked": {
+      "rules_text": "Whenever you attack, draw a card."
+    },
+    "CAL-23/anchor": {
+      "rules_text": "Whenever you cast your commander from the command zone, draw a card."
+    },
+    "CAL-23/candidate_a": {
+      "rules_text": "Whenever you cast your commander from the command zone, you gain 2 life."
+    },
+    "CAL-23/candidate_b": {
+      "rules_text": "Whenever you cast your commander, you gain 2 life."
+    },
+    "CAL-24/anchor": {
+      "rules_text": "Exile the top card of your library. You may play it until the end of your next turn."
+    },
+    "CAL-24/candidate_a": {
+      "rules_text": "When this creature enters, exile the top two cards of your library. You may play them this turn."
+    },
+    "CAL-24/candidate_b": {
+      "rules_text": "When this creature enters, exile the top two cards of your library. You may play them until the end of your next turn."
+    },
+    "CAL-25/anchor": {
+      "rules_text": "This creature deals 2 damage to target player."
+    },
+    "CAL-25/candidate_a": {
+      "rules_text": "Draw a card. This spell deals 1 damage to each opponent."
+    },
+    "CAL-25/candidate_b": {
+      "rules_text": "Draw a card. Each opponent loses 1 life."
+    },
+    "CAL-26/anchor": {
+      "rules_text": "You may cast creature spells from your graveyard."
+    },
+    "CAL-26/candidate_a": {
+      "rules_text": "When this creature dies, you may put a creature card with mana value 3 or less from your hand onto the battlefield."
+    },
+    "CAL-26/candidate_b": {
+      "rules_text": "When this creature dies, you may cast a creature spell with mana value 3 or less from your hand without paying its mana cost."
+    },
+    "CAL-27/anchor": {
+      "rules_text": "When this creature enters, put a +1/+1 counter on target creature."
+    },
+    "CAL-27/candidate_a": {
+      "rules_text": "Whenever you gain life, put two +1/+1 counters on target creature."
+    },
+    "CAL-27/candidate_b": {
+      "rules_text": "Whenever you gain life, target creature gets +2/+2 until end of turn."
+    },
+    "CAL-28/anchor": {
+      "rules_text": "Whenever this creature attacks, create a 1/1 white Soldier creature token."
+    },
+    "CAL-28/candidate_a": {
+      "rules_text": "Whenever a creature you control attacks, scry 1."
+    },
+    "CAL-28/candidate_b": {
+      "rules_text": "Whenever this creature attacks, scry 1."
+    },
+    "CAL-29/anchor": {
+      "rules_text": "{T}: Add {G}."
+    },
+    "CAL-29/candidate_a": {
+      "rules_text": "{T}, Pay 1 life: Add one mana of any color."
+    },
+    "CAL-29/candidate_b": {
+      "rules_text": "{T}, Pay 1 life: Scry 1."
+    },
+    "CAL-30/anchor": {
+      "rules_text": "Counter target spell."
+    },
+    "CAL-30/candidate_a": {
+      "rules_text": "Counter target activated or triggered ability. Draw a card."
+    },
+    "CAL-30/candidate_b": {
+      "rules_text": "Counter target noncreature spell. Draw a card."
+    },
+    "CAL-31/anchor": {
+      "rules_text": "Exile target creature. Return it to the battlefield under its owner's control at the beginning of the next end step."
+    },
+    "CAL-31/candidate_a": {
+      "rules_text": "Exile another target creature, then return it to the battlefield under its owner's control."
+    },
+    "CAL-31/candidate_b": {
+      "rules_text": "Exile another target creature, then return it to the battlefield under your control."
+    },
+    "CAL-32/anchor": {
+      "rules_text": "Other creatures you control get +1/+1."
+    },
+    "CAL-32/candidate_a": {
+      "rules_text": "Whenever another creature you control enters, it gains vigilance until end of turn."
+    },
+    "CAL-32/candidate_b": {
+      "rules_text": "Other creatures you control have vigilance."
+    },
+    "CAL-33/anchor": {
+      "rules_text": "Menace"
+    },
+    "CAL-33/candidate_a": {
+      "rules_text": "This creature can't be blocked except by two or more creatures."
+    },
+    "CAL-33/candidate_b": {
+      "rules_text": "This creature can't be blocked by creatures with power 2 or less."
+    },
+    "CAL-34/anchor": {
+      "rules_text": "As an additional cost to cast this spell, discard a card."
+    },
+    "CAL-34/candidate_a": {
+      "rules_text": "You may exile a card from your hand rather than pay this spell's mana cost."
+    },
+    "CAL-34/candidate_b": {
+      "rules_text": "As an additional cost to cast this spell, exile a card from your hand."
+    },
+    "CAL-35/anchor": {
+      "rules_text": "Draw a card for each creature you control."
+    },
+    "CAL-35/candidate_a": {
+      "rules_text": "You gain 1 life for each artifact you control."
+    },
+    "CAL-35/candidate_b": {
+      "rules_text": "You gain 1 life for each artifact on the battlefield."
+    },
+    "CAL-36/anchor": {
+      "rules_text": "{2}, {T}: Draw a card. Activate only as a sorcery."
+    },
+    "CAL-36/candidate_a": {
+      "rules_text": "{1}: This creature gets +1/+0 until end of turn. Activate only once each turn."
+    },
+    "CAL-36/candidate_b": {
+      "rules_text": "{1}: This creature gets +1/+0 until end of turn. Activate only as a sorcery."
+    },
+    "CAL-01/anchor": {
+      "rules_text": "When this creature enters, draw a card."
+    },
+    "CAL-01/candidate_a": {
+      "rules_text": "When this creature enters, you gain 3 life."
+    },
+    "CAL-01/candidate_b": {
+      "rules_text": "When this creature dies, you gain 3 life."
+    },
+    "CAL-02/anchor": {
+      "rules_text": "Whenever you cast an instant or sorcery spell, create a 1/1 red Elemental creature token."
+    },
+    "CAL-02/candidate_a": {
+      "rules_text": "When this creature enters, scry 2."
+    },
+    "CAL-02/candidate_b": {
+      "rules_text": "Whenever you cast an instant or sorcery spell, scry 2."
+    },
+    "CAL-03/anchor": {
+      "rules_text": "Whenever you cast a spell, each opponent loses 1 life."
+    },
+    "CAL-03/candidate_a": {
+      "rules_text": "When this creature enters, each opponent discards a card."
+    },
+    "CAL-03/candidate_b": {
+      "rules_text": "When this creature enters, target opponent discards a card."
+    },
+    "CAL-04/anchor": {
+      "rules_text": "Each player discards a card."
+    },
+    "CAL-04/candidate_a": {
+      "rules_text": "When this creature enters, each opponent loses 2 life."
+    },
+    "CAL-04/candidate_b": {
+      "rules_text": "When this creature enters, each player loses 2 life."
+    },
+    "CAL-05/anchor": {
+      "rules_text": "Return target artifact card from your graveyard to your hand."
+    },
+    "CAL-05/candidate_a": {
+      "rules_text": "{2}, {T}: Return target creature card from your graveyard to your hand."
+    },
+    "CAL-05/candidate_b": {
+      "rules_text": "{2}, {T}: Return target creature to its owner's hand."
+    },
+    "CAL-06/anchor": {
+      "rules_text": "When this creature enters, return target creature card from your graveyard to the battlefield."
+    },
+    "CAL-06/candidate_a": {
+      "rules_text": "Return target artifact card from your graveyard to your hand."
+    },
+    "CAL-06/candidate_b": {
+      "rules_text": "Return target artifact card from your graveyard to the battlefield."
+    },
+    "CAL-07/anchor": {
+      "rules_text": "Whenever equipped creature attacks, destroy target creature an opponent controls."
+    },
+    "CAL-07/candidate_a": {
+      "rules_text": "Exile target artifact an opponent controls."
+    },
+    "CAL-07/candidate_b": {
+      "rules_text": "Exile target artifact you control."
+    },
+    "CAL-08/anchor": {
+      "rules_text": "Destroy target nonland permanent."
+    },
+    "CAL-08/candidate_a": {
+      "rules_text": "When this creature enters, exile target permanent."
+    },
+    "CAL-08/candidate_b": {
+      "rules_text": "When this creature enters, exile target nonland permanent."
+    },
+    "CAL-09/anchor": {
+      "rules_text": "Exile target creature."
+    },
+    "CAL-09/candidate_a": {
+      "rules_text": "Exile target artifact or enchantment."
+    },
+    "CAL-09/candidate_b": {
+      "rules_text": "Destroy target artifact or enchantment."
+    },
+    "CAL-10/anchor": {
+      "rules_text": "Draw two cards."
+    },
+    "CAL-10/candidate_a": {
+      "rules_text": "When this creature enters, mill three cards."
+    },
+    "CAL-10/candidate_b": {
+      "rules_text": "When this creature enters, draw three cards."
+    },
+    "CAL-11/anchor": {
+      "rules_text": "Target creature gets -3/-0 until end of turn."
+    },
+    "CAL-11/candidate_a": {
+      "rules_text": "Creatures your opponents control get -1/-0 until end of turn."
+    },
+    "CAL-11/candidate_b": {
+      "rules_text": "Creatures your opponents control get -1/-0 until your next turn."
+    },
+    "CAL-12/anchor": {
+      "rules_text": "You may choose not to untap this artifact during your untap step.\n{3}, {T}: Target creature gets +1/-1 for as long as this artifact remains tapped."
+    },
+    "CAL-12/candidate_a": {
+      "rules_text": "{T}: Target creature can't block until end of turn."
+    },
+    "CAL-12/candidate_b": {
+      "rules_text": "{T}: Target creature can't block for as long as this creature remains tapped."
+    }
+  }
+}

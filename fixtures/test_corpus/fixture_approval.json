@@ -1,0 +1,22 @@
+{
+  "approval_kind": "fixture_test_only",
+  "approval_scope": "fixture_test_only",
+  "approved_item_ids": [
+    "FIX-Q01",
+    "FIX-Q02",
+    "FIX-Q03",
+    "FIX-Q04"
+  ],
+  "benchmark_id": "fixture_corpus_v1",
+  "issued_by": "fixture_pipeline",
+  "namespace": "fixture",
+  "note": "Synthetic Phase 0 pipeline acknowledgement only. This is not human benchmark review and cannot open benchmark or confirmation gates.",
+  "row_sha256": {
+    "FIX-Q01": "17e99c46432ce28af1b6e35c831d1a584fd57d02e71a5b9b2e76c4500d6adb27",
+    "FIX-Q02": "5d718ee682035ac395bd72c81fa253608a5456ec43fcbd7b3c6b077dbc786ec2",
+    "FIX-Q03": "f8780bcb8e9eeb1e0d955a8c7f0b5645a3d38fe9450534827ed396baa386b62b",
+    "FIX-Q04": "e73b491955d7b49f02da835589f5eac0562e5bdf6bad8e70108ab8d41a4e2ec9"
+  },
+  "schema_version": "1.0",
+  "status": "fixture_only"
+}
